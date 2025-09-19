@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Ürün Kataloğu</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; background: #f9f9f9; }
+    h1, h2 { text-align: center; }
+    .container { max-width: 600px; margin: auto; }
+    .list { display: flex; flex-direction: column; gap: 10px; }
+    .item {
+      padding: 15px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .item:hover { transform: scale(1.02); }
+    .back { margin: 10px 0; cursor: pointer; color: blue; text-decoration: underline; }
+    img { max-width: 100%; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Ürün Kataloğu</h1>
+    <div id="app"></div>
+  </div>
+
+  <script>
+    const data = {
+      "Kırtasiye": [
+        {id: "U001", isim: "Defter", fiyat: "50₺", aciklama: "Çizgili defter 100 yaprak", resim: "https://via.placeholder.com/400x200?text=Defter"},
+        {id: "U002", isim: "Kalem", fiyat: "10₺", aciklama: "Mavi tükenmez kalem", resim: "https://via.placeholder.com/400x200?text=Kalem"}
+      ],
+      "Mutfak": [
+        {id: "U003", isim: "Kupa", fiyat: "100₺", aciklama: "Seramik kupa", resim: "https://via.placeholder.com/400x200?text=Kupa"}
+      ]
+    };
+
+    const app = document.getElementById("app");
+
+    function showCategories() {
+      app.innerHTML = "<h2>Kategoriler</h2>";
+      const list = document.createElement("div");
+      list.className = "list";
+      Object.keys(data).forEach(cat => {
+        const div = document.createElement("div");
+        div.className = "item";
+        div.innerText = cat;
+        div.onclick = () => showProducts(cat);
+        list.appendChild(div);
+      });
+      app.appendChild(list);
+    }
+
+    function showProducts(category) {
+      app.innerHTML = `<div class="back" onclick="showCategories()">← Geri</div><h2>${category}</h2>`;
+      const list = document.createElement("div");
+      list.className = "list";
+      data[category].forEach(prod => {
+        const div = document.createElement("div");
+        div.className = "item";
+        div.innerText = `${prod.isim} - ${prod.fiyat}`;
+        div.onclick = () => showProductDetail(category, prod.id);
+        list.appendChild(div);
+      });
+      app.appendChild(list);
+    }
+
+    function showProductDetail(category, id) {
+      const prod = data[category].find(p => p.id === id);
+      app.innerHTML = `
+        <div class="back" onclick="showProducts('${category}')">← Geri</div>
+        <h2>${prod.isim}</h2>
+        <img src="${prod.resim}" alt="${prod.isim}">
+        <p><strong>Fiyat:</strong> ${prod.fiyat}</p>
+        <p>${prod.aciklama}</p>
+      `;
+    }
+
+    showCategories();
+  </script>
+</body>
+</html>
